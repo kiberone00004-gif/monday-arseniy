@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌷 8 марта – создай поздравление</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(145deg, #ffd1dc 0%, #ffb6c1 40%, #ffe4ec 100%);
+            font-family: 'Segoe UI', 'Roboto', system-ui, -apple-system, sans-serif;
+            padding: 16px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Цветочный декор */
+        body::before {
+            content: '🌸🌼🌺🌷🌹🌸🌼🌺🌷🌹';
+            position: absolute;
+            top: 10px;
+            left: 0;
+            width: 100%;
+            font-size: 32px;
+            opacity: 0.2;
+            white-space: nowrap;
+            pointer-events: none;
+            transform: rotate(-2deg);
+        }
+
+        body::after {
+            content: '🌷🌹🌺🌼🌸🌷🌹🌺🌼🌸';
+            position: absolute;
+            bottom: 10px;
+            left: 0;
+            width: 100%;
+            font-size: 36px;
+            opacity: 0.2;
+            white-space: nowrap;
+            pointer-events: none;
+            transform: rotate(2deg);
+        }
+
+        .card {
+            background: rgba(255, 250, 245, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 64px 64px 48px 48px;
+            box-shadow: 0 25px 40px -10px rgba(210, 80, 140, 0.5),
+                        0 0 0 2px rgba(255, 240, 245, 0.6) inset;
+            padding: 40px 32px;
+            max-width: 620px;
+            width: 100%;
+            text-align: center;
+            border: 2px solid #fff9;
+            transition: 0.3s;
+        }
+
+        h1 {
+            font-size: 2.7rem;
+            font-weight: 600;
+            color: #b34167;
+            text-shadow: 3px 3px 0 #ffc1cc, 6px 6px 10px rgba(200, 80, 120, 0.2);
+            margin-bottom: 32px;
+            letter-spacing: 2px;
+            word-break: break-word;
+        }
+
+        h1 span {
+            display: inline-block;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
+        .input-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            justify-content: center;
+            margin-bottom: 24px;
+        }
+
+        input, select, button {
+            font-size: 1.2rem;
+            padding: 14px 26px;
+            border: none;
+            border-radius: 60px;
+            background: #fff0f7;
+            box-shadow: 0 8px 0 #d48c9c, 0 6px 15px rgba(170, 70, 100, 0.3);
+            transition: all 0.15s ease;
+            font-weight: 500;
+            color: #4f2d3f;
+            outline: 2px solid transparent;
+            font-family: inherit;
+        }
+
+        input {
+            flex: 2 1 200px;
+            background: #fff9fb;
+            border: 2px solid #ffb8c9;
+            box-shadow: 0 4px 0 #e6a0b5, inset 0 2px 8px #ffeef2;
+        }
+
+        input:focus {
+            outline: 3px solid #f9a8c5;
+            background: #ffffff;
+        }
+
+        select {
+            flex: 1 1 140px;
+            background: #ffe2ec;
+            border: 2px solid #ffa5bc;
+            cursor: pointer;
+            appearance: none;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="%23b34167" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>');
+            background-repeat: no-repeat;
+            background-position: right 18px center;
+            background-size: 18px;
+            padding-right: 48px;
+        }
+
+        button {
+            flex: 0 1 auto;
+            background: #f36b9a;
+            border: 2px solid #ffd5e1;
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 700;
+            box-shadow: 0 10px 0 #a13e5f, 0 5px 20px #f28eb1;
+            cursor: pointer;
+            transform: translateY(0);
+            min-width: 160px;
+        }
+
+        button:hover {
+            background: #ff83af;
+            box-shadow: 0 7px 0 #a13e5f, 0 8px 20px #ff9ebe;
+            transform: translateY(3px);
+        }
+
+        button:active {
+            transform: translateY(8px);
+            box-shadow: 0 2px 0 #a13e5f, 0 8px 20px #ff9ebe;
+        }
+
+        .greeting-box {
+            margin-top: 40px;
+            padding: 24px 20px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 50px;
+            border: 3px dashed #f79abf;
+            box-shadow: 0 15px 20px -10px #d4749b, inset 0 0 30px #ffeaf2;
+            font-size: 1.8rem;
+            line-height: 1.4;
+            color: #951f4b;
+            min-height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            word-break: break-word;
+            transition: 0.4s;
+            backdrop-filter: blur(4px);
+            font-weight: 500;
+            text-shadow: 1px 1px 2px white;
+        }
+
+        .greeting-box:empty::before {
+            content: "✨ здесь появится поздравление ✨";
+            font-size: 1.4rem;
+            color: #cc88a0;
+            opacity: 0.8;
+            font-style: italic;
+        }
+
+        /* маленькие цветочки вокруг */
+        .flower-corner {
+            position: absolute;
+            font-size: 2.2rem;
+            opacity: 0.5;
+            pointer-events: none;
+        }
+
+        @media (max-width: 480px) {
+            h1 { font-size: 2rem; }
+            .input-group { flex-direction: column; }
+            button, select, input { width: 100%; }
+            .greeting-box { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>
+            <span>🌷</span> создавай поздравление <span>🌷</span>
+        </h1>
+
+        <!-- основные элементы (добавлены id для js) -->
+        <div class="input-group">
+            <input type="text" id="nameInput" placeholder="имя" value="">
+            <select id="relationSelect">
+                <option value="мама">🌼 мама</option>
+                <option value="сестра">🌸 сестра</option>
+                <!-- можно добавить ещё опций, но оставим как в задании -->
+            </select>
+            <button id="createBtn">создать</button>
+        </div>
+
+        <!-- сюда будет выводиться текст -->
+        <div class="greeting-box" id="greetingOutput"></div>
+    </div>
+
+    <script>
+        (function() {
+            const nameInput = document.getElementById('nameInput');
+            const relationSelect = document.getElementById('relationSelect');
+            const createBtn = document.getElementById('createBtn');
+            const outputDiv = document.getElementById('greetingOutput');
+
+            // Массив тёплых поздравлений с плейсхолдерами {name} и {role}
+            const greetings = [
+                "🌷 С 8 Марта, {name}! Пусть этот день подарит море цветов, тепла и улыбок!",
+                "💐 Дорогая {role} {name}! Желаю тебе весеннего настроения, любви и счастья!",
+                "🌸 Поздравляю с Международным женским днём, {name}! Оставайся такой же прекрасной!",
+                "🌺 {name}, с 8 Марта! Желаю тебе исполнения желаний и радости!",
+                "🌼 С праздником весны, {name}! Пусть каждый день будет наполнен светом и добром!",
+                "🌹 Милая {role} {name}, поздравляю с 8 марта! Будь счастлива и любима!",
+                "🌿 {name}, пусть в твоей душе всегда цветёт весна, а сердце согревает любовь!",
+                "💖 С 8 Марта, {role} {name}! Ты самая чудесная, пусть всё задуманное сбудется!"
+            ];
+
+            // Функция, которая делает первую букву заглавной (для имени, если нужно, но необязательно)
+            function capitalizeFirst(str) {
+                if (!str) return str;
+                return str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
+            }
+
+            function generateGreeting() {
+                // Получаем имя и убираем лишние пробелы
+                let rawName = nameInput.value.trim();
+                // Если имя пустое — используем ласковое обращение "родная"
+                if (rawName === '') {
+                    rawName = 'родная';
+                } else {
+                    // делаем первую букву заглавной (для красоты)
+                    rawName = capitalizeFirst(rawName);
+                }
+
+                // Выбранная роль (мама / сестра)
+                const role = relationSelect.value; // 'мама' или 'сестра'
+
+                // Случайный индекс
+                const randomIndex = Math.floor(Math.random() * greetings.length);
+                let selectedTemplate = greetings[randomIndex];
+
+                // Заменяем все вхождения {name} и {role} (глобально)
+                let result = selectedTemplate.replace(/{name}/g, rawName)
+                                             .replace(/{role}/g, role);
+
+                // Дополнительная чистка: убираем двойные пробелы (если вдруг)
+                result = result.replace(/\s+/g, ' ');
+
+                // Выводим в div
+                outputDiv.textContent = result;
+            }
+
+            // Вешаем событие на кнопку
+            createBtn.addEventListener('click', generateGreeting);
+
+            // Для удобства: можно сгенерировать приветствие сразу при загрузке (по желанию)
+            // Но оставим, чтобы пользователь сам нажал. Однако можно вызвать один раз для демо:
+            // generateGreeting(); 
+            // (раскомментируй, если хочешь, чтобы сразу был пример)
+        })();
+    </script>
+    <!-- маленькие плавающие цветочки (просто для декора) -->
+    <div class="flower-corner" style="top: 15px; left: 15px;">🌷</div>
+    <div class="flower-corner" style="bottom: 15px; right: 15px;">🌹</div>
